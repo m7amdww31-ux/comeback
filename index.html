@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اِرجَع ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;width:100%;overflow:hidden;}
+  body{
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(255,60,140,.14), transparent 55%),
+      radial-gradient(circle at 50% 40%, rgba(60,200,255,.10), transparent 60%),
+      #0a0610;
+    font-family:"Cairo",Tahoma,sans-serif;position:relative;overflow:hidden;
+  }
+  /* لمسة جدار */
+  body::before{content:"";position:absolute;inset:0;opacity:.05;pointer-events:none;
+    background-image:linear-gradient(90deg,#fff 1px,transparent 1px),linear-gradient(#fff 1px,transparent 1px);
+    background-size:46px 46px;}
+
+  .stage{position:relative;z-index:3;display:flex;flex-direction:column;
+    align-items:center;gap:22px;text-align:center;padding:0 22px;}
+
+  .top{font-family:"Cairo";font-weight:700;font-size:clamp(15px,4vw,22px);letter-spacing:6px;
+    color:#7df9ff;text-shadow:0 0 8px #2bd9ff,0 0 18px #00b4d8;animation:flick2 5s infinite;}
+
+  .neon{font-family:"Lalezar",cursive;font-size:clamp(90px,30vw,260px);line-height:1;
+    color:#fff;
+    text-shadow:
+      0 0 6px #fff,0 0 14px #ff4da6,0 0 28px #ff2d8e,
+      0 0 50px #ff2d8e,0 0 80px #ff007a,0 0 110px #ff007a;
+    animation:flicker 3.2s infinite;}
+  @keyframes flicker{
+    0%,18%,22%,25%,53%,57%,100%{opacity:1;}
+    20%,24%,55%{opacity:.35;}
+  }
+  @keyframes flick2{0%,90%,100%{opacity:1;}92%,96%{opacity:.4;}}
+
+  .arrow{font-size:clamp(34px,9vw,60px);color:#ffd166;
+    text-shadow:0 0 10px #ffb703,0 0 24px #fb8500;animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(8px) scale(1.12);}}
+
+  .line{font-family:"Cairo";font-weight:700;font-size:clamp(18px,5vw,30px);
+    color:#ff9ecb;text-shadow:0 0 8px #ff4da6,0 0 18px #ff2d8e;}
+  .line2{font-family:"Cairo";font-weight:600;font-size:clamp(14px,3.8vw,20px);
+    color:#9be8ff;text-shadow:0 0 8px #2bd9ff;opacity:.9;}
+
+  .dot{position:absolute;border-radius:50%;pointer-events:none;animation:rise linear forwards;}
+  @keyframes rise{0%{transform:translateY(0);opacity:0;}15%{opacity:.9;}100%{transform:translateY(-110vh);opacity:0;}}
+</style>
+</head>
+<body>
+  <div class="stage">
+    <h1 class="neon">اِرجَع</h1>
+    <div class="arrow">▼</div>
+    <div class="line">ما نبيك ترجع بسرعة… نبيك ترجع الحين 🏃</div>
+  </div>
+  <script>
+    const cols=['#ff4da6','#7df9ff','#ffd166','#ff2d8e'];
+    function dot(){
+      const d=document.createElement('div');d.className='dot';
+      const s=3+Math.random()*5;d.style.width=d.style.height=s+'px';
+      d.style.left=Math.random()*100+'vw';d.style.bottom='-10px';
+      const c=cols[Math.floor(Math.random()*cols.length)];
+      d.style.background=c;d.style.boxShadow='0 0 8px '+c;
+      const dur=5+Math.random()*5;d.style.animationDuration=dur+'s';
+      document.body.appendChild(d);setTimeout(()=>d.remove(),dur*1000);
+    }
+    setInterval(dot,300);
+  </script>
+</body>
+</html>
